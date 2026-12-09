@@ -1,0 +1,38 @@
+# --- Windows / macOS ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# --- VS Code: keep shared settings, ignore personal state ---
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.history/
+
+# --- Visual Studio / .NET build output (e.g. test builds of skill templates) ---
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# --- Claude Code ---
+.claude/settings.local.json
+# .claude/skills is a junction to .agents/skills: keep it out so the skills are not tracked twice.
+# After a fresh clone, recreate it with:  mklink /J .claude\skills .agents\skills
+.claude/skills
+
+# --- skill-creator eval scratch output ---
+*-workspace/
+__pycache__/
+*.pyc
+
+# --- Temp and backup files ---
+*.tmp
+*.bak
+*.swp
+~$*

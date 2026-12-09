@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Shared WPF library: MVVM base classes, dialogs, theme. Usable by the app and by plugins hosted in other programs. -->
+  <PropertyGroup>
+    <TargetFrameworks>$(WindowsTargetFrameworks)</TargetFrameworks>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+</Project>

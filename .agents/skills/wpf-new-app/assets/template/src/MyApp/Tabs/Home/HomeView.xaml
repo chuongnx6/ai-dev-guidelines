@@ -1,0 +1,24 @@
+<UserControl x:Class="MyApp.Tabs.Home.HomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:local="clr-namespace:MyApp.Tabs.Home"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=local:HomeViewModel}">
+    <ScrollViewer Style="{StaticResource PageScroll}">
+        <StackPanel>
+            <GroupBox Header="Example task" Style="{StaticResource TaskGroup}">
+                <StackPanel>
+                    <TextBlock Text="Name" Style="{StaticResource BodyText}" />
+                    <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputTextBox}" />
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Run" Command="{Binding RunCommand}" Style="{StaticResource PrimaryButton}" Margin="0,0,6,0" />
+                        <Button Content="Options..." Command="{Binding OpenOptionsCommand}" Style="{StaticResource SecondaryButton}" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding Error}" Style="{StaticResource ErrorText}" Margin="0,6,0,0" />
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

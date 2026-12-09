@@ -1,0 +1,16 @@
+<Project>
+  <!-- Common compiler settings for every project in the solution. -->
+  <PropertyGroup>
+    <!-- "latest" needs a recent SDK; pin a number (e.g. 14.0) once the team agrees on one. -->
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+  </PropertyGroup>
+
+  <!-- Change once here. Remove net48 when no host or user needs .NET Framework. -->
+  <PropertyGroup>
+    <WindowsTargetFrameworks>net8.0-windows;net48</WindowsTargetFrameworks>
+  </PropertyGroup>
+</Project>

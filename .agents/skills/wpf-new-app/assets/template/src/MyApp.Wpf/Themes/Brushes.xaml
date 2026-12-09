@@ -1,0 +1,16 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:system="clr-namespace:System;assembly=mscorlib">
+    <!-- Change the colors here only; styles refer to these keys. -->
+    <SolidColorBrush x:Key="BackgroundBrush" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#FFF3F4F6" />
+    <SolidColorBrush x:Key="BorderBrush" Color="#FFD1D5DB" />
+    <SolidColorBrush x:Key="ForegroundBrush" Color="#FF111827" />
+    <SolidColorBrush x:Key="MutedForegroundBrush" Color="#FF6B7280" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#FF2563EB" />
+    <SolidColorBrush x:Key="AccentForegroundBrush" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="ErrorBrush" Color="#FFDC2626" />
+
+    <FontFamily x:Key="BaseFontFamily">Segoe UI</FontFamily>
+    <system:Double x:Key="BaseFontSize">12</system:Double>
+</ResourceDictionary>
