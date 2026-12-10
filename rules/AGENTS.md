@@ -25,6 +25,12 @@ These rules apply to every project that links this folder as `.ai`. The project'
 - **Sync docs and comments on code edits:** For every code change, check whether code comments and `README.md` are affected and update them in the same change when they are.
 - **Logging:** Use the existing logging library in the solution. Refer to its README.md for usage and configuration. Do not introduce another logging library or implement a separate logging mechanism unless explicitly requested.
 
+# Engineering Units
+
+- Store and pass values inside the code in N and mm (stress in N/mm² = MPa, temperature in °C): models, services, DTOs, and data exchanged between tools.
+- Convert only at the boundaries: CSi (ETABS/SAFE/SAP2000) calls set present units to `N_mm_C` in a scope that restores the user's units even when the call fails; AutoCAD drawings are always millimeters (do not read `INSUNITS` and do not add a drawing-unit setting); the UI converts to and from the display units the user chooses.
+- Name a value's unit in its identifier (for example `ToleranceMm`) only when the convention could be misread.
+
 # C# Guidelines
 
 - Write code, comments, XML documentation, and identifiers in English.

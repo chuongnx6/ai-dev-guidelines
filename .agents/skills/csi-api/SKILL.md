@@ -43,9 +43,9 @@ Call `api.GetOAPIVersionNumber()` right after connecting. Reported values (verif
 
 - **Return codes (verified):** most calls return `int`, 0 = success. Wrap every call: `CSiCall.Check(api.X(...))` throws with the call's source text via `[CallerArgumentExpression]` (C# 10+; on net48 raise LangVersion and add the attribute polyfill, e.g. PolySharp).
 - **`ref` arrays (verified):** declare them `null`, pass by `ref`, and loop to the returned `count`, not the array length.
-- **Units (verified):** never assume the user's units. Use a scope that reads `GetPresentUnits()`, calls `SetPresentUnits(units)` only when different, and restores the old units in `Dispose` (log, do not throw, if restoring fails). Wrap every read or write of unit-sensitive values. Map your unit presets to `eUnits` explicitly (`tonf_*` is `Ton_*`).
+- **Units (verified):** never assume the user's units. Use a scope that reads `GetPresentUnits()`, calls `SetPresentUnits(units)` only when different, and restores the old units in `Dispose` (log, do not throw, if restoring fails). Wrap every read or write of unit-sensitive values. Use the units the project rules name (the shared rules use `N_mm_C`, so values need no conversion before going to AutoCAD); map any other unit presets to `eUnits` explicitly (`tonf_*` is `Ton_*`).
 - **Lock (verified):** check `SapModel.GetModelIsLocked()` before edits and throw a clear "model is locked" error. Unlocking deletes analysis results: never unlock silently; let the user decide.
-- **Tolerance:** compare coordinates with a named tolerance in the model's current length unit, never `==`.
+- **Tolerance:** compare coordinates with a named tolerance in the scope's length unit (mm under `N_mm_C`), never `==`.
 - **Threading:** the model object is not thread-safe. Use one thread, the one that connected. Long loops report progress and allow cancel.
 
 ## Database tables

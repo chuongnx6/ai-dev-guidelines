@@ -56,7 +56,7 @@ Sources, in order of authority: working code and the referenced assemblies (obje
 ## Data and units
 
 - **Linking entities to external objects (verified):** XData under a registered app name (`RegAppTable`). Store the entity's own handle as a string inside the XData: AutoCAD copies XData with the entity but does not remap a string handle, so a copy shows a handle that is not its own and can be treated as unlinked.
-- **Units (verified):** keep exchange data in one unit (e.g. millimetres) and convert to drawing units at the boundary (`INSUNITS` or a user setting). Compare points with a named tolerance, not `==`.
+- **Units (verified):** keep exchange data in one unit and follow the project rules for drawing units. The shared rules treat every drawing as millimeters: no `INSUNITS` read (users often leave it wrong) and no drawing-unit setting, so exchange data in mm goes to the drawing unchanged. Compare points with a named tolerance, not `==`.
 - Polylines: lightweight polylines are 2D (one elevation, bulges); use `Polyline3d` when vertices need their own Z.
 
 ## Testing
